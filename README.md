@@ -30,30 +30,6 @@ The solution (`EcomEx.sln`) is organized into several projects, each serving a s
 | **`EcomEx.Web.Api`** | ASP.NET Core Web API | The entry point of the application. Handles HTTP requests, authentication, Dependency Injection (DI) setup, and maps requests to MediatR Commands/Queries. |
 | **`tests/`** | Test Projects | Projects for unit, integration, and functional testing. |
 
-## 🚀 Getting Started
-
-### Prerequisites
-
-* .NET SDK (Specific version, e.g., 8.0)
-* Visual Studio or Visual Studio Code
-
-### Running the Application
-
-1.  **Clone the repository:**
-    ```bash
-    git clone [Your Repository URL]
-    cd EcomEx
-    ```
-2.  **Restore dependencies:**
-    ```bash
-    dotnet restore
-    ```
-3.  **Run the API project:**
-    ```bash
-    dotnet run --project EcomEx.Web.Api
-    ```
-    The API will typically start on `https://localhost:5001` (or a port defined in `launchSettings.json`).
-
 ## ⚙️ Technologies Used
 
 * **Framework:** ASP.NET Core
