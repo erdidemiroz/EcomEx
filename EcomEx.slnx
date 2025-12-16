@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EcomEx.Application/EcomEx.Application.csproj" />
+    <Project Path="src/EcomEx.Domain/EcomEx.Domain.csproj" />
+    <Project Path="src/EcomEx.Infrastructure/EcomEx.Infrastructure.csproj" />
+    <Project Path="src/EcomEx.Shared/EcomEx.Shared.csproj" />
+    <Project Path="src/EcomEx.Web.Api/EcomEx.Web.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/" />
+</Solution>
