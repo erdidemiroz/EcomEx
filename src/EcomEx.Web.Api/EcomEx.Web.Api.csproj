@@ -14,4 +14,10 @@
     <Folder Include="Controllers\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\EcomEx.Application\EcomEx.Application.csproj" />
+    <ProjectReference Include="..\EcomEx.Infrastructure\EcomEx.Infrastructure.csproj" />
+    <ProjectReference Include="..\EcomEx.Shared\EcomEx.Shared.csproj" />
+  </ItemGroup>
+
 </Project>
