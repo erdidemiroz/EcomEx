@@ -1,4 +1,4 @@
-# EcomEx: E-commerce Modular Monolith
+# EcomEx: E-commerce Example Project
 
 **EcomEx** is a robust e-commerce application built using **Clean Architecture** principles, structured as a **Modular Monolith**. It leverages **CQRS (Command Query Responsibility Segregation)** via **MediatR** to ensure scalability, maintainability, and clear separation of concerns.
 
