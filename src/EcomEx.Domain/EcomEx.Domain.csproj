@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\EcomEx.Shared\EcomEx.Shared.csproj" />
+  </ItemGroup>
+
 </Project>
