@@ -1,26 +1,9 @@
 ﻿namespace EcomEx.Shared.Domain.Entity;
 
-public abstract class BaseEntity
+public abstract class BaseEntity<TId>(TId id)
 {
-    public Guid Id { get; protected set; }
+    public TId Id { get; protected set; } = id;
 
-    public DateTime CreatedDate { get; protected set; } = DateTime.UtcNow;
-
-    public DateTime? LastModifiedDate{ get; protected set; }
-
-    public bool IsDeleted { get; protected set; }
-
-    public DateTime? DeletedDate { get; protected set; }
-
-    public virtual void MarkAsDeleted()
-    {
-        IsDeleted = true;
-        DeletedDate = DateTime.UtcNow;
-        LastModifiedDate = DateTime.UtcNow;
-    }
-
-    protected void SetLastModified()
-    {
-        LastModifiedDate = DateTime.UtcNow;
-    }
+    // Audit fields (CreatedDate, LastModifiedDate, etc.) are removed.
+    // They will be handled as Shadow Properties by EF Core.
 }

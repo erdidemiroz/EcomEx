@@ -2,7 +2,7 @@
 
 namespace EcomEx.Domain.Products;
 
-public class Product : BaseEntity
+public class Product : BaseEntity<ProductId>
 {
     public string Name { get; private set; }
     public string Description { get; private set; }
@@ -10,15 +10,16 @@ public class Product : BaseEntity
     public int StockQuantity { get; private set; }
     public string Sku { get; private set; }
     public bool IsActive { get; private set; } = true;
-    public Guid CategoryId { get; private set; }
+    public CategoryId CategoryId { get; private set; }
 
     public Product(
+        ProductId id,
         string name,
         string description,
         decimal price,
         int stockQuantity,
         string sku,
-        Guid categoryId)
+        CategoryId categoryId) : base(id)
     {
         if (string.IsNullOrWhiteSpace(name))
             throw new ArgumentException("Product name cannot be empty.", nameof(name));
@@ -41,7 +42,6 @@ public class Product : BaseEntity
 
         Name = newName;
         Description = newDescription;
-        SetLastModified();
     }
 
     public void IncreaseStock(int quantity)
@@ -50,7 +50,6 @@ public class Product : BaseEntity
             throw new ArgumentException("Quantity must be positive.", nameof(quantity));
 
         StockQuantity += quantity;
-        SetLastModified();
     }
 
     public void DecreaseStock(int quantity)
@@ -62,6 +61,5 @@ public class Product : BaseEntity
             throw new InvalidOperationException("Insufficient stock. Cannot decrease stock below zero.");
 
         StockQuantity -= quantity;
-        SetLastModified();
     }
 }

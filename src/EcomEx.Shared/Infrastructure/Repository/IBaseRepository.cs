@@ -4,7 +4,7 @@ using EcomEx.Shared.Common.Models;
 
 namespace EcomEx.Shared.Infrastructure.Repository
 {
-    public interface IBaseRepository<TEntity> where TEntity : BaseEntity
+    public interface IBaseRepository<TEntity, TId> where TEntity : BaseEntity<TId>
     {
         Task AddAsync(TEntity entity);
 
@@ -22,7 +22,7 @@ namespace EcomEx.Shared.Infrastructure.Repository
 
         Task<IEnumerable<TEntity>> FindAsync(Expression<Func<TEntity, bool>> predicate);
 
-        Task<TEntity?> GetByIdAsync(Guid id);
+        Task<TEntity?> GetByIdAsync(TId id);
 
         Task<PagedResult<TEntity>> GetPagedAsync(
             int pageNumber,
