@@ -4,7 +4,7 @@ namespace EcomEx.Application.Abstracts.Repositories;
 
 public interface IProductRepository
 {
-    Task<Product?> GetByIdAsync(Guid id);
+    Task<Product?> GetByIdAsync(ProductId id);
 
     Task AddAsync(Product product);
 }

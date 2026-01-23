@@ -5,8 +5,8 @@ using EcomEx.Shared.Common.Models;
 
 namespace EcomEx.Shared.Infrastructure.Repository;
 
-public class BaseRepository<TEntity, TContext>(TContext context) : IBaseRepository<TEntity>
-    where TEntity : BaseEntity
+public class BaseRepository<TEntity, TId, TContext>(TContext context) : IBaseRepository<TEntity, TId>
+    where TEntity : BaseEntity<TId>
     where TContext : DbContext
 {
     protected readonly DbSet<TEntity> DbSet = context.Set<TEntity>();
@@ -25,11 +25,14 @@ public class BaseRepository<TEntity, TContext>(TContext context) : IBaseReposito
 
     public virtual void RemoveRange(IEnumerable<TEntity> entities) =>
         DbSet.RemoveRange(entities);
-
+    
     public virtual void SoftDelete(TEntity entity)
     {
-        entity.MarkAsDeleted();
-        DbSet.Update(entity);
+         // Assuming Shadow Property "IsDeleted" exists.
+         // context is available.
+         context.Entry(entity).Property("IsDeleted").CurrentValue = true;
+         // Audit "DeletedDate"
+         context.Entry(entity).Property("DeletedDate").CurrentValue = DateTime.UtcNow;
     }
 
     public virtual async Task<TEntity?> FirstOrDefaultAsync(Expression<Func<TEntity, bool>> predicate) =>
@@ -38,7 +41,7 @@ public class BaseRepository<TEntity, TContext>(TContext context) : IBaseReposito
     public virtual async Task<IEnumerable<TEntity>> FindAsync(Expression<Func<TEntity, bool>> predicate) =>
         await DbSet.Where(predicate).ToListAsync();
 
-    public virtual async Task<TEntity?> GetByIdAsync(Guid id) =>
+    public virtual async Task<TEntity?> GetByIdAsync(TId id) =>
         await DbSet.FindAsync(id);
 
     public virtual async Task<PagedResult<TEntity>> GetPagedAsync(
